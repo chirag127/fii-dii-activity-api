@@ -1,13 +1,13 @@
 {
-  "date": "2026-09-29",
+  "date": "2026-10-01",
   "source": "groww",
   "equity": {
-    "fii_buy": 22472.7,
-    "fii_sell": 32452.92,
-    "fii_net": -9980.22,
-    "dii_buy": 46261.11,
-    "dii_sell": 39308.4,
-    "dii_net": 6952.71
+    "fii_buy": 12260.26,
+    "fii_sell": 21744.48,
+    "fii_net": -9484.22,
+    "dii_buy": 25420.04,
+    "dii_sell": 15378.2,
+    "dii_net": 10041.84
   },
   "derivative": {
     "fii_buy": 0.0,
