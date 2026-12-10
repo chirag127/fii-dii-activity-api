@@ -133,7 +133,6 @@ def build(root: Path) -> int:
     html = _html(rows_html)
     (dist / "index.html").write_text(html, encoding="utf-8")
     (dist / "404.html").write_text(html, encoding="utf-8")
-    (dist / "CNAME").write_text("fii-dii-activity-api.oriz.in\n", encoding="utf-8")
     return sum(1 for _ in dist_data.iterdir())
 
 

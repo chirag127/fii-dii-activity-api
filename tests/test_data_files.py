@@ -7,8 +7,6 @@ file. Ported from scripts/data.test.mjs.
 import json
 import re
 
-import pytest
-
 from fii_dii.schema import has_data, validate_payload
 
 _DATED = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")

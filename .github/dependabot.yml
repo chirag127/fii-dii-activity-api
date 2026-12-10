@@ -1,19 +1,11 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
-    groups:
-      production-minor-patch:
-        update-types: ["minor", "patch"]
-      dev-dependencies:
-        dependency-type: "development"
-        update-types: ["minor", "patch", "major"]
-    ignore:
-      - dependency-name: "@chirag127/*"   # workspace/path deps Dependabot can't resolve
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

@@ -18,7 +18,7 @@ import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from .schema import build_payload, parse_groww, parse_moneycontrol_row, parse_nse, zero_block
-from .util import fetch_text, log
+from .util import fetch_text
 
 NSE_WARM = "https://www.nseindia.com/"
 NSE_API = "https://www.nseindia.com/api/fiidii"

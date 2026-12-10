@@ -3,6 +3,7 @@ name: scrape
 on:
   schedule:
     - cron: '0 13 * * 1-5' # 13:00 UTC weekdays = ~18:30 IST (after NSE close)
+    - cron: '17 16 * * 1-5' # fallback: GitHub drops some scheduled runs; backfill makes reruns idempotent
   workflow_dispatch:
 
 permissions:

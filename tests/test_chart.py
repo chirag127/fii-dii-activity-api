@@ -33,6 +33,5 @@ def test_build_chart_handles_all_zero():
 
     days = [{"date": "2026-07-01", "equity": {"fii_net": 0, "dii_net": 0}}]
     out = build_chart(days)
-    m = re.search(r"-->\s*(-?\d+)", out)
     lo = re.search(r'y-axis\s+"[^"]*"\s+(-?\d+)\s+-->\s+(-?\d+)', out)
     assert lo and int(lo.group(2)) > int(lo.group(1)), "degenerate axis must be padded"

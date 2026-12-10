@@ -40,7 +40,7 @@ flowchart LR
     W --> C["Regenerate README chart"]
     C --> G["git commit + rebase + push (git-as-DB)"]
   end
-  G -->|push to main| B["deploy.yml → build_site.py → dist/"]
+  G -->|push to main| B["deploy.yml → scripts/build-site.mjs → _site/"]
   B --> P["GitHub Pages (canonical API)"]
   G -.mirrors.-> M["raw.githubusercontent · jsDelivr · Statically"]
 ```
@@ -124,7 +124,9 @@ zero (the upstreams report cash only).
 | `src/fii_dii/scrape.py` | Per-source fetchers: `try_nse`, `try_groww`, `try_moneycontrol`. |
 | `src/fii_dii/schema.py` | Pure, tested core: `build_payload`, `validate_payload`, `has_complete_equity`. |
 | `src/fii_dii/chart.py` | Regenerates the Mermaid chart between the `<!-- CHART -->` markers (CLI `fii-dii-chart`). |
-| `src/fii_dii/build_site.py` | Builds the dependency-free static site (`dist/`) for Pages: `index.html` + inline SVG chart + `data/` + `openapi.yaml` (CLI `fii-dii-build`). |
+| `scripts/build-site.mjs` | Builds the static site GitHub Pages serves (`_site/`): `index.html` with inline SVG charts, plus `data/`, `api/`, `schemas/` and `openapi.yaml`. Used by `deploy.yml`. |
+| `scripts/build-readme.mjs` | Regenerates the data block and SVG charts in this README (run by `scrape.yml`). |
+| `src/fii_dii/build_site.py` | Alternative static build into `dist/` with a client-side chart (CLI `fii-dii-build`). Not used by `deploy.yml`. |
 | `src/fii_dii/manifest.py` | Builds a data manifest (CLI `fii-dii-manifest`). |
 | `src/fii_dii/screenshot.py` | Captures `docs/screenshot.png` from the live/local site via Playwright. |
 | `src/fii_dii/backfill.py` | One-off historical backfill of `data/`. |
@@ -151,8 +153,7 @@ python -m pytest -q               # offline test suite (deterministic)
 
 fii-dii-scrape                    # real scrape (NSE may 404 from non-browser IPs — expected, falls back)
 fii-dii-chart                     # refresh the README chart
-fii-dii-build                     # build the site into dist/
-npx serve dist                    # preview at http://localhost:3000
+node scripts/build-site.mjs       # build the Pages site into _site/
 ```
 
 ## Configuration
@@ -170,13 +171,15 @@ Env vars only — never hardcoded. Names + purpose:
 `python -m pytest -q`. The suite covers `toNumber`/parse edge cases, payload
 validation and `has_complete_equity`, every committed `data/*.json` being schema-valid,
 the README chart block being present, and `openapi.yaml` being a valid 3.1 spec that
-documents both endpoints and all servers. CI (`ci.yml`) runs the offline suite, asserts
-the chart is not stale, and confirms the static site builds — on every push and PR.
+documents both endpoints and all servers. CI (`ci.yml`) runs the offline suite on every
+push and PR; `deploy.yml` builds the site on every push to `main`.
 
 ## Schedule
 
-Weekdays 13:00 UTC (`0 13 * * 1-5`, ~18:30 IST, after NSE close). Manually re-runnable
-via the **scrape** workflow (`workflow_dispatch`).
+Weekdays 13:00 UTC (`0 13 * * 1-5`, ~18:30 IST, after NSE close), with a fallback run at
+16:17 UTC because GitHub sometimes drops scheduled runs. Each run also backfills the last
+~20 sessions from Groww, so a missed day heals on the next run. Manually re-runnable via
+the **scrape** workflow (`workflow_dispatch`).
 
 ## Part of the broader fleet
 
@@ -242,7 +245,6 @@ descriptive, not a trade signal — do your own research.
 | Host | URL | Role |
 | :--- | :--- | :--- |
 | GitHub Pages | https://chirag127.github.io/fii-dii-activity-api/ | canonical (domain-independent) |
-| Alias (optional) | https://gh.oriz.in/fii-dii-activity-api/ | alias host, depends on the custom domain |
 
 ## API
 
